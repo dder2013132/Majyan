@@ -1,5 +1,6 @@
 package org.hexha.majyan.player;
 
+import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,7 +36,7 @@ public class Hand {
             throw new IllegalArgumentException();
         }
 
-        if(containsTileId(tile.getId())) {
+        if (containsTileId(tile.getId())) {
             throw new IllegalArgumentException();
         }
 
@@ -52,5 +53,33 @@ public class Hand {
         }
 
         return hasDrawnTile() && drawnTile.getId() == id;
+    }
+
+    public void draw(Tile tile) {
+        if (tile == null) {
+            throw new IllegalArgumentException();
+        }
+
+        if (hasDrawnTile()) {
+            throw new IllegalStateException();
+        }
+
+        if (containsTileId(tile.getId())) {
+            throw new IllegalArgumentException();
+        }
+
+        drawnTile = tile;
+    }
+
+    public Tile discard(int tileId) {
+        if(!containsTileId(tileId)) {
+            throw new IllegalArgumentException();
+        }
+
+        if(hasDrawnTile()&&drawnTile.getId()==tileId){
+            Tile tmp = drawnTile;
+            drawnTile = null;
+            return tmp;
+        }
     }
 }
